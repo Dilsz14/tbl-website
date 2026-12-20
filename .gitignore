@@ -1,0 +1,4 @@
+# single-file offline copy, built locally from index.html + js/ + img/
+tbl-website.html
+.DS_Store
+.vercel

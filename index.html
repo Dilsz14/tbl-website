@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Basketball Lab | Basketball, Performance &amp; Development</title>
+<meta name="claude:search" content="Marketing website for The Basketball Lab, a youth basketball academy launching in Johannesburg. Visitors scroll through a 3D basketball arena, then read about the February launch, the private baseline, the monthly academy, the parent app, safeguarding, kit and partners, and register interest. Black, white and red editorial design with bold wide type.">
+<meta name="description" content="The Basketball Lab is a basketball brand that runs an academy in Johannesburg. We develop disciplined, efficient and intelligent players who carry themselves with integrity.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="icon" href="img/tbl-icon.svg" type="image/svg+xml">
+<style>
+:root{
+  --bg:#0b0b0b; --paper:#efede8; --ink:#141414;
+  --text:#ecebe8; --muted:#8d8b86; --muted-2:#6a6864; --line:#262523; --line-p:#cfccc4;
+  --red:#e3121a;
+  --sans:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --wrap:1280px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;display:block}
+::selection{background:var(--red);color:#fff}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+
+/* type */
+h1,h2,h3{font-weight:800;line-height:1;letter-spacing:-.015em}
+h2{font-stretch:125%;text-transform:uppercase;font-size:clamp(32px,4.4vw,60px)}
+h2 i,.ch-h i{font-family:var(--serif);font-weight:400;font-style:italic;text-transform:none;letter-spacing:0;font-size:1.12em}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lead{font-size:clamp(17px,1.45vw,20px);color:#c9c7c2;max-width:58ch}
+.small{font-size:13px;color:var(--muted)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;font:600 15px var(--sans);padding:15px 22px;border:1px solid #3a3936;color:var(--text);text-decoration:none;background:transparent;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.btn:hover{border-color:var(--text)}
+.btn-red{background:var(--red);border-color:var(--red);color:#fff}
+.btn-red:hover{background:#c40d14;border-color:#c40d14}
+.btn svg{width:16px;height:16px}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.solid{background:rgba(11,11,11,.95);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{height:32px;width:auto}
+.brand b{font-stretch:125%;font-size:13px;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
+.nav ul{display:flex;gap:26px;list-style:none}
+.nav ul a{font-size:14px;text-decoration:none;color:#b9b7b2}
+.nav ul a:hover,.nav ul a.on{color:#fff}
+.nav ul a.on{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:7px;text-decoration-thickness:2px}
+.nav .btn{padding:10px 16px;font-size:14px}
+.burger{display:none;background:none;border:0;color:#fff;cursor:pointer}
+
+/* section scaffolding */
+section{position:relative}
+.sec{padding:120px 0}
+.sec-head{display:grid;grid-template-columns:140px 1fr;gap:24px;border-top:1px solid var(--line);padding-top:22px;margin-bottom:56px}
+.sec-head .num{font-size:13px;font-weight:700;color:var(--red)}
+.sec-head .lbl{margin-bottom:18px}
+.sec-head .lead{margin-top:22px}
+.paper{background:var(--paper);color:var(--ink)}
+.paper .sec-head{border-color:var(--ink)}
+.paper .lead{color:#3c3a36}
+.paper .lbl,.paper .small{color:#6b6862}
+.paper .btn{border-color:var(--ink);color:var(--ink)}
+.paper .btn-red{color:#fff;border-color:var(--red)}
+.fade{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.fade.in{opacity:1;transform:none}
+
+/* ===== hero: arena ===== */
+.journey{height:520vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#060606}
+#court,.poster{position:absolute;inset:0;width:100%;height:100%}
+.poster{object-fit:cover;opacity:0;transition:opacity .6s}
+.poster.show{opacity:1}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 24%,rgba(0,0,0,0) 50%,rgba(0,0,0,.8) 100%)}
+.loading{position:absolute;left:50%;top:58%;transform:translateX(-50%);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);transition:opacity .4s}
+.wordmark{position:absolute;left:0;right:0;top:44%;transform:translateY(-50%);text-align:center;font-stretch:125%;font-weight:900;text-transform:uppercase;font-size:clamp(26px,6.2vw,112px);letter-spacing:-.03em;line-height:1;white-space:nowrap;pointer-events:none;will-change:opacity,transform}
+.wordmark span{color:var(--red)}
+.ch{position:absolute;left:max(32px,calc((100vw - var(--wrap))/2 + 32px));bottom:12vh;max-width:min(720px,calc(100vw - 64px));opacity:0;pointer-events:none;will-change:opacity,transform}
+.ch.live{pointer-events:auto}
+.ch .lbl{color:#d6d4cf;margin-bottom:14px}
+.ch-h{font-stretch:125%;text-transform:uppercase;font-size:clamp(34px,5.6vw,84px);line-height:.96}
+.ch p{color:#d9d7d2;font-size:clamp(15px,1.25vw,18px);max-width:50ch;margin-top:18px}
+.intro{left:0;right:0;max-width:none;text-align:center;bottom:8vh;opacity:1}
+.intro .ch-h{font-size:clamp(20px,2.2vw,30px)}
+.intro .cue{margin-top:20px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a9a7a2}
+.count{display:flex;gap:28px;margin-top:26px;font-variant-numeric:tabular-nums}
+.count div{border-left:1px solid #4a4946;padding-left:12px}
+.count b{display:block;font-size:34px;font-weight:700;line-height:1}
+.count span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a9a7a2}
+.ch .actions{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.meta-l,.meta-r{position:absolute;bottom:20px;font-size:11px;letter-spacing:.06em;color:rgba(255,255,255,.5)}
+.meta-l{left:32px}.meta-r{right:32px;text-align:right}
+.steps{position:absolute;right:32px;top:50%;transform:translateY(-50%);display:grid;gap:10px;font-size:11px;color:rgba(255,255,255,.4);text-align:right;font-variant-numeric:tabular-nums}
+.steps span.on{color:#fff}
+.steps span.on::after{content:"";display:inline-block;width:18px;height:1px;background:var(--red);vertical-align:middle;margin-left:8px}
+.progress{position:absolute;left:0;bottom:0;height:2px;background:var(--red);width:0}
+
+/* ===== statement + standards ===== */
+.statement{font-stretch:112%;font-weight:700;font-size:clamp(26px,3.3vw,46px);line-height:1.14;letter-spacing:-.015em;max-width:24ch}
+.statement .w{opacity:.18}
+.standards{display:grid;grid-template-columns:repeat(4,1fr);margin-top:90px;border-top:1px solid var(--line)}
+.standards div{padding:26px 26px 10px 0;border-right:1px solid var(--line)}
+.standards div+div{padding-left:26px}
+.standards div:last-child{border-right:0}
+.standards .n{font-size:13px;color:var(--red);font-weight:700}
+.standards h3{font-stretch:125%;text-transform:uppercase;font-size:21px;margin:14px 0 10px}
+.standards p{color:var(--muted);font-size:15px}
+.promise{display:grid;grid-template-columns:140px 1fr;gap:24px;margin-top:90px;padding-top:24px;border-top:1px solid var(--line)}
+.promise p{font-size:clamp(19px,1.8vw,24px);line-height:1.4;max-width:46ch}
+.promise p i{font-family:var(--serif);font-size:1.15em}
+
+/* ===== launch ===== */
+.facts{width:100%;border-collapse:collapse}
+.facts th,.facts td{text-align:left;padding:16px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.facts th{width:164px;font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:20px}
+.facts td{font-size:18px}
+.facts td small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.hwrap{position:relative;margin-top:60px}
+.hsticky{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;gap:26px;overflow:hidden}
+.htrack{display:flex;will-change:transform;border-left:1px solid var(--line)}
+.hcard{flex:0 0 min(440px,82vw);min-height:min(500px,62vh);padding:30px 34px;border:1px solid var(--line);border-left:0;display:flex;flex-direction:column;background:var(--bg)}
+.hcard .day{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.hcard .big{font-stretch:125%;font-weight:900;font-size:112px;line-height:.85;letter-spacing:-.04em;margin:26px 0 auto;color:#2a2927}
+.hcard h3{font-stretch:125%;text-transform:uppercase;font-size:28px;margin:30px 0 12px}
+.hcard p{color:var(--muted);font-size:15px}
+.hcard ul{list-style:none;margin-top:16px;font-size:14px;color:#c9c7c2}
+.hcard li{padding:7px 0;border-top:1px solid var(--line)}
+.hcard.after{background:var(--red);border-color:var(--red);color:#fff}
+.hcard.after p{color:#ffe1e2}
+.hcard.after .btn{border-color:#fff;color:#fff;align-self:flex-start;margin-top:24px}
+.hbar{height:1px;background:var(--line);max-width:360px;position:relative}
+.hbar i{position:absolute;left:0;top:-1px;height:3px;background:var(--red);width:0}
+.blocks{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:40px}
+.blocks div{padding:26px 26px 0 0}
+.blocks div+div{border-left:1px solid var(--line);padding-left:26px}
+.blocks b{display:block;font-stretch:125%;font-size:52px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.blocks h4{font-size:16px;margin:10px 0 4px}
+.blocks p{color:var(--muted);font-size:14px}
+.fine{margin-top:34px;font-size:13px;color:var(--muted-2)}
+
+/* ===== baseline sheet ===== */
+.sheet-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:70px;align-items:start}
+.sheet{width:100%;border-collapse:collapse}
+.sheet caption{text-align:left;padding-bottom:12px}
+.sheet th{text-align:left;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:10px 0;border-bottom:1px solid var(--text)}
+.sheet td{padding:13px 12px 13px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sheet td:nth-child(2),.sheet td:nth-child(3){color:var(--muted)}
+.rules{list-style:none;border-top:1px solid var(--line)}
+.rules li{padding:16px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:40px 1fr;font-size:15px;color:#c9c7c2}
+.rules li span{color:var(--red);font-weight:700;font-size:13px;padding-top:2px}
+
+/* ===== academy (paper) ===== */
+.ac-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px}
+.price{font-stretch:125%;font-weight:900;font-size:clamp(90px,11vw,170px);line-height:.85;letter-spacing:-.05em;margin-top:14px}
+.price sup{font-size:.32em;vertical-align:top;margin-right:6px;letter-spacing:0;position:relative;top:.25em}
+.price small{display:block;font-size:18px;font-weight:600;letter-spacing:0;font-stretch:100%;margin-top:14px;color:#57544f}
+.list{list-style:none;border-top:1px solid var(--ink);margin-top:30px}
+.list li{padding:14px 0;border-bottom:1px solid var(--line-p);display:flex;justify-content:space-between;gap:20px}
+.list li span:last-child{color:#6b6862;text-align:right}
+.week{width:100%;border-collapse:collapse}
+.week th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6b6862;font-weight:600;border-bottom:1px solid var(--ink);padding:10px 0}
+.week td{padding:18px 16px 18px 0;border-bottom:1px solid var(--line-p);vertical-align:top}
+.week td:first-child{font-weight:700;white-space:nowrap}
+.week td p{color:#57544f;font-size:14.5px}
+.cohort{display:flex;align-items:baseline;gap:22px;margin-top:40px;padding-top:22px;border-top:1px solid var(--ink)}
+.cohort b{font-stretch:125%;font-size:64px;font-weight:900;line-height:1;color:var(--red)}
+.cohort p{color:#57544f;max-width:36ch}
+.path{display:grid;grid-template-columns:repeat(4,1fr);margin-top:100px;border-top:1px solid var(--ink)}
+.path div{padding:22px 24px 0 0}
+.path div+div{padding-left:24px;border-left:1px solid var(--line-p)}
+.path .q{font-family:var(--serif);font-style:italic;font-size:22px;color:#3c3a36}
+.path h4{font-stretch:125%;text-transform:uppercase;font-size:17px;margin:14px 0 8px}
+.path p{font-size:14.5px;color:#57544f}
+.two{display:grid;grid-template-columns:1fr 1fr;margin-top:60px;border-top:1px solid var(--ink)}
+.two div{padding:26px 30px 0 0}
+.two div+div{padding-left:30px;border-left:1px solid var(--line-p)}
+.two h3{font-stretch:125%;text-transform:uppercase;font-size:22px;margin-bottom:10px}
+.two h3 small{font:600 12px var(--sans);letter-spacing:.06em;color:var(--red);margin-left:10px;vertical-align:middle}
+.two p{color:#57544f}
+
+/* ===== app ===== */
+.app-grid{display:grid;grid-template-columns:1fr 340px;gap:90px;align-items:center}
+.feat{list-style:none;border-top:1px solid var(--line)}
+.feat button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:90px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.feat button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.feat button .ph{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding-top:3px}
+.feat button b{display:block;font-size:18px;color:#b9b7b2;font-weight:600;margin-bottom:3px}
+.feat button span{font-size:14.5px}
+.feat button[aria-selected="true"] b{color:#fff}
+.feat button[aria-selected="true"] .ph{color:var(--red)}
+.feat button[aria-selected="true"] span{color:#c9c7c2}
+.phone{width:340px;height:690px;border-radius:50px;padding:11px;background:#1c1c1c;border:1px solid #333;position:relative}
+.phone .notch{position:absolute;top:21px;left:50%;transform:translateX(-50%);width:92px;height:26px;border-radius:20px;background:#000;z-index:5}
+.screen{width:100%;height:100%;border-radius:40px;overflow:hidden;background:#f3f3f4;position:relative;color:#111;font-size:13px}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;transition:opacity .35s;pointer-events:none}
+.scr.on{opacity:1;pointer-events:auto}
+.scr-top{background:#0a0a0b;color:#fff;padding:58px 20px 18px}
+.scr-top small{display:block;color:#9a9ca3;font-size:11.5px;margin-top:4px}
+.scr-top h4{font-size:21px;font-weight:800}
+.scr-body{padding:14px;display:grid;gap:10px;align-content:start;flex:1}
+.cw{background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:10px 14px}
+.ck{background:#0f1012;color:#fff;border-radius:12px;padding:14px}
+.k{font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#e3121a}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #eee}
+.row:last-child{border-bottom:0}
+.row .t{font-weight:600;font-size:12.5px}.row .s{color:#71717a;font-size:11px}
+.up{color:#15803d;font-weight:700;font-size:11.5px;white-space:nowrap}
+.tog{width:34px;height:20px;border-radius:20px;background:#d4d4d8;position:relative;flex:none}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff}
+.btn-app{background:#e3121a;color:#fff;text-align:center;font-weight:700;border-radius:10px;padding:12px;font-size:13px}
+.prog{display:flex;gap:4px;margin-top:12px}.prog i{flex:1;height:3px;background:#3f3f46}.prog i.f{background:#e3121a}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 6px;text-align:center}
+.badge{width:50px;height:50px;margin:0 auto 6px;border-radius:50%;background:#e3121a;border:3px solid #fff;box-shadow:0 0 0 2px #111;display:grid;place-items:center;color:#fff}
+.badges p{font-size:10.5px;font-weight:700;line-height:1.2}
+.bars{display:flex;gap:4px;margin-top:6px}.bars i{flex:1;height:4px;background:#e4e4e7}.bars i.f{background:#e3121a}
+.qr{width:150px;height:150px;margin:6px auto 8px;display:grid;grid-template-columns:repeat(15,1fr);gap:1px}
+.qr i{background:#111}.qr i.o{background:transparent}
+.lock{font-size:11px;color:#52525b;background:#fff;border:1px solid #e4e4e7;border-radius:10px;padding:10px 12px}
+
+/* ===== safeguarding ===== */
+.safe{display:grid;grid-template-columns:1fr 1fr;column-gap:70px;border-top:1px solid var(--line)}
+.safe>div{display:grid;grid-template-columns:60px 1fr;padding:24px 0;border-bottom:1px solid var(--line)}
+.safe span{color:var(--red);font-weight:700;font-size:13px;padding-top:4px}
+.safe h3{font-size:18px;margin-bottom:6px;letter-spacing:0}
+.safe p{color:var(--muted);font-size:15px}
+
+/* ===== kit ===== */
+.gear{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.gear figure img{aspect-ratio:3/2;object-fit:cover;width:100%;cursor:zoom-in}
+.gear figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:12px;font-size:14px;border-top:1px solid var(--line);margin-top:12px}
+.gear figcaption span:last-child{color:var(--muted-2);font-size:12px;white-space:nowrap}
+.kit{display:grid;grid-template-columns:1fr 1fr;gap:70px;margin-top:60px}
+.kit h3{font-size:18px;letter-spacing:0;margin-bottom:12px}
+.kit ul{list-style:none;border-top:1px solid var(--line)}
+.kit li{padding:12px 0;border-bottom:1px solid var(--line);color:#c9c7c2;font-size:15px}
+.kit p{color:var(--muted);font-size:14px;margin-top:12px}
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;padding:30px;cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox img{max-height:100%}
+
+/* ===== cities / partners ===== */
+.table{width:100%;border-collapse:collapse}
+.table th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;border-bottom:1px solid var(--text);padding:10px 16px 10px 0}
+.table td{padding:20px 16px 20px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.table td:first-child{font-stretch:125%;font-weight:800;text-transform:uppercase;font-size:22px;white-space:nowrap}
+.table td:nth-child(2){white-space:nowrap;font-size:14px}
+.table td:nth-child(3){color:var(--muted);font-size:15px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--muted-2);margin-right:8px}
+.dot.live{background:var(--red)}
+.offers{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.offers div{padding:24px 26px 28px 0;border-bottom:1px solid var(--line)}
+.offers div:not(:nth-child(3n+1)){padding-left:26px;border-left:1px solid var(--line)}
+.offers h3{font-size:19px;margin-bottom:8px;letter-spacing:0}
+.offers p{color:var(--muted);font-size:15px}
+.terms{margin-top:28px;font-size:14px;color:#c9c7c2}
+.terms b{color:var(--muted);font-weight:600;text-transform:uppercase;font-size:12px;letter-spacing:.06em;margin-right:12px}
+
+/* ===== faq ===== */
+.faq{border-top:1px solid var(--ink);max-width:900px}
+.faq details{border-bottom:1px solid var(--line-p)}
+.faq summary{list-style:none;cursor:pointer;padding:22px 0;font-weight:700;font-size:18px;display:flex;justify-content:space-between;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-weight:400;font-size:24px;line-height:1;color:var(--red)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:#57544f;padding-bottom:22px;max-width:68ch}
+
+/* ===== enquire ===== */
+.enq{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+form{display:grid;gap:18px}
+.field{display:grid;gap:6px}
+.field label{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.field input,.field select{background:transparent;border:0;border-bottom:1px solid #4a4946;color:#fff;padding:12px 0;font:inherit;font-size:17px;border-radius:0}
+.field select option{color:#111}
+.field input:focus,.field select:focus{outline:none;border-color:var(--red)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.msg{display:none;padding:14px 0;border-top:2px solid var(--red);font-size:14px}
+.msg.show{display:block}
+
+/* ===== footer ===== */
+.giant{font-stretch:125%;font-weight:900;font-size:clamp(60px,16vw,290px);line-height:.8;letter-spacing:-.05em;text-align:center;white-space:nowrap;color:#1b1a19;padding-top:60px;overflow:hidden;user-select:none}
+footer{border-top:1px solid var(--line);padding:50px 0 36px}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px}
+.foot img{height:64px;width:auto;margin-bottom:16px}
+.foot p,.foot a{color:var(--muted);font-size:14px;text-decoration:none}
+.foot a:hover{color:#fff}
+.foot h5{font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px;font-weight:600}
+.foot ul{list-style:none;display:grid;gap:8px}
+.legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--muted-2)}
+
+/* responsive */
+@media (max-width:1180px){ .nav ul{gap:16px} .nav ul a{font-size:13px} .brand b{display:none} }
+@media (max-width:1080px){
+  .sheet-grid,.ac-grid,.app-grid,.enq{grid-template-columns:1fr;gap:50px}
+  .phone{margin:0 auto;order:-1}
+  .standards,.path{grid-template-columns:1fr 1fr}
+  .standards div:nth-child(3),.path div:nth-child(3){padding-left:0;border-left:0}
+  .standards div:nth-child(2){border-right:0}
+  .offers,.gear{grid-template-columns:1fr 1fr}
+  .offers div:not(:nth-child(3n+1)){padding-left:0;border-left:0}
+  .offers div:nth-child(2n){padding-left:26px;border-left:1px solid var(--line)}
+}
+@media (max-width:860px){
+  .wrap{padding:0 20px}
+  .brand b{display:inline}
+  .nav ul{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:#0b0b0b;border-bottom:1px solid var(--line);padding:6px 20px 16px}
+  .nav ul.open{display:flex}
+  .nav ul a{display:block;padding:12px 0;font-size:17px}
+  .burger{display:block}
+  .nav .btn{display:none}
+  .sec{padding:84px 0}
+  .sec-head,.promise{grid-template-columns:1fr;gap:10px}
+  .standards,.path,.two,.blocks,.safe,.offers,.gear,.kit,.row2,.foot{grid-template-columns:1fr;column-gap:0}
+  .standards div,.path div,.two div,.blocks div,.offers div{padding-left:0!important;border-left:0!important;border-right:0!important;border-bottom:1px solid var(--line)}
+  .paper .path div,.paper .two div{border-bottom-color:var(--line-p)}
+  .facts th{width:96px}
+  .facts td{font-size:16px}
+  .hsticky{position:static;height:auto}
+  .htrack{overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important}
+  .hcard{scroll-snap-align:start;min-height:440px}
+  .hcard .big{font-size:84px}
+  .hbar,.steps,.meta-r{display:none}
+  .meta-l{left:20px}
+  .ch{left:20px;max-width:calc(100vw - 40px);bottom:10vh}
+  .intro{left:0;max-width:none}
+  .count{gap:16px}.count b{font-size:28px}
+  .table td:first-child{font-size:18px}
+  .table thead{display:none}
+  .table,.table tbody,.table tr,.table td{display:block}
+  .table tr{border-bottom:1px solid var(--line);padding:16px 0}
+  .table td{border:0;padding:3px 0}
+  .table td:nth-child(2){white-space:normal}
+  .phone{width:300px;height:620px}
+  .cohort b{font-size:48px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  .fade{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <nav class="nav wrap" aria-label="Main">
+    <a href="#home" class="brand"><img src="img/tbl-icon.svg" alt=""><b>The Basketball Lab</b></a>
+    <ul id="menu">
+      <li><a href="#launch">Launch</a></li>
+      <li><a href="#baseline">Baseline</a></li>
+      <li><a href="#academy">Academy</a></li>
+      <li><a href="#app">App</a></li>
+      <li><a href="#safeguarding">Safeguarding</a></li>
+      <li><a href="#gear">Kit</a></li>
+      <li><a href="#partners">Partners</a></li>
+    </ul>
+    <a href="#enquire" class="btn btn-red">Register interest</a>
+    <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h16M4 16h16"/></svg></button>
+  </nav>
+</header>
+
+<main>
+<!-- HERO: scroll through the arena -->
+<section class="journey" id="home" aria-label="The Basketball Lab">
+  <div class="stage">
+    <img class="poster" id="poster" src="img/court-poster.jpg" alt="">
+    <canvas id="court" aria-hidden="true"></canvas>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="loading" id="loading">Loading the court</div>
+
+    <div class="wordmark" id="wordmark" aria-hidden="true">The <span>Basketball</span> Lab</div>
+
+    <div class="ch intro">
+      <div class="lbl">Basketball academy · Johannesburg · from February 2027</div>
+      <h1 class="ch-h">Step inside <i>the Lab.</i></h1>
+      <div class="cue">Scroll</div>
+    </div>
+    <div class="ch" data-a=".19" data-b=".37">
+      <div class="lbl">01 · The floor</div>
+      <h2 class="ch-h">From the first rep, <i>a player.</i></h2>
+      <p>Every player starts in the same place: on the floor, with a coach who arrives prepared and a session that starts on time.</p>
+    </div>
+    <div class="ch" data-a=".40" data-b=".58">
+      <div class="lbl">02 · The baseline</div>
+      <h2 class="ch-h">Measured, <i>never ranked.</i></h2>
+      <p>Reach, jump, sprint and skill are recorded privately and compared only with the player's own record.</p>
+    </div>
+    <div class="ch" data-a=".61" data-b=".79">
+      <div class="lbl">03 · The launch</div>
+      <h2 class="ch-h">Four days, <i>one standard.</i></h2>
+      <p>Baseline, technical work, team play and a family exhibition. Planned for 19–22 February 2027, subject to confirmation.</p>
+    </div>
+    <div class="ch" data-a=".83" data-b="1.01">
+      <div class="lbl">04 · Tip-off</div>
+      <h2 class="ch-h">Step on <i>court.</i></h2>
+      <div class="count" aria-label="Countdown to the planned launch">
+        <div><b id="cd-d">--</b><span>Days</span></div>
+        <div><b id="cd-h">--</b><span>Hours</span></div>
+        <div><b id="cd-m">--</b><span>Minutes</span></div>
+      </div>
+      <div class="actions">
+        <a href="#enquire" class="btn btn-red">Register interest <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#launch" class="btn">The launch programme</a>
+      </div>
+    </div>
+
+    <div class="meta-l" aria-hidden="true">Johannesburg, South Africa</div>
+    <div class="meta-r" aria-hidden="true">Academy launch · February 2027</div>
+    <div class="steps" aria-hidden="true"><span>01</span><span>02</span><span>03</span><span>04</span></div>
+    <div class="progress" id="bar" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- HOW WE COACH -->
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">01</div>
+      <div><div class="lbl">How we coach</div></div>
+    </div>
+    <p class="statement scrub">The Basketball Lab is a basketball brand that runs an academy. We develop disciplined, efficient and intelligent players who carry themselves with integrity.</p>
+
+    <div class="standards">
+      <div class="fade"><span class="n">D</span><h3>Discipline</h3><p>Purposeful repetitions and reliable conduct. Do the simple things properly, every time.</p></div>
+      <div class="fade"><span class="n">E</span><h3>Efficiency</h3><p>Fewer standing queues and one clear cue per drill, so there are more touches in every minute.</p></div>
+      <div class="fade"><span class="n">I</span><h3>Intelligence</h3><p>Read the defender, pick the next action and understand why. We coach decisions, not only movements.</p></div>
+      <div class="fade"><span class="n">I</span><h3>Integrity</h3><p>Own mistakes, respect officials and show character on and off the court.</p></div>
+    </div>
+
+    <div class="promise fade">
+      <div class="lbl">Our promise to parents</div>
+      <p>We don't sell scholarships, pro careers or guaranteed team places. We promise a clear timetable, private progress feedback, clear fees, safe pickup and <i>one accountable person</i> to talk to.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LAUNCH -->
+<section class="sec" id="launch" style="padding-bottom:40px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">02</div>
+      <div>
+        <div class="lbl">Academy launch</div>
+        <h2>The February <i>launch</i></h2>
+        <p class="lead">Four days to set the standard: a baseline, focused technical work, team play and a family exhibition. Primary school players train in the mornings and high school players in the afternoons.</p>
+      </div>
+    </div>
+    <table class="facts fade">
+      <tr><th>Dates</th><td>Friday 19 to Monday 22 February 2027<small>Planned, subject to confirmation</small></td></tr>
+      <tr><th>Venue</th><td>Kibler Park Recreation Centre, Johannesburg South<small>Proposed, not yet booked</small></td></tr>
+      <tr><th>Fee</th><td>R2,000 per player<small>Four sessions in your age group's block, TBL T-shirt and shorts included</small></td></tr>
+      <tr><th>Sessions</th><td>Primary school mornings · High school afternoons</td></tr>
+    </table>
+
+    <div class="hwrap" id="hwrap">
+      <div class="hsticky">
+        <div class="htrack" id="htrack">
+          <article class="hcard"><div class="day"><span>Day 1</span><span>Fri 19 Feb</span></div><div class="big">01</div><h3>Baseline</h3><p>Assessment and warm-up, then the baseline tests, all recorded privately.</p><ul><li>Height, wingspan, standing reach</li><li>Jump and marked sprint</li><li>Fundamentals</li></ul></article>
+          <article class="hcard"><div class="day"><span>Day 2</span><span>Sat 20 Feb</span></div><div class="big">02</div><h3>Technical work</h3><p>Finishing, ball control, shooting footwork and defensive reads.</p><ul><li>Station work in small groups</li><li>Small-sided decision games to finish</li></ul></article>
+          <article class="hcard"><div class="day"><span>Day 3</span><span>Sun 21 Feb</span></div><div class="big">03</div><h3>Team play</h3><p>Balanced squads practise as a unit.</p><ul><li>Transitions and spacing</li><li>Communication</li><li>Substitutions</li></ul></article>
+          <article class="hcard"><div class="day"><span>Day 4</span><span>Mon 22 Feb</span></div><div class="big">04</div><h3>Family exhibition</h3><p>Games across two courts with families watching.</p><ul><li>Everyone plays</li><li>Everyone rotates</li><li>Everyone gets minutes</li></ul></article>
+          <article class="hcard after"><div class="day" style="color:#ffe1e2"><span>Then</span><span>From March</span></div><h3 style="margin-top:auto">Monthly academy</h3><p>Two coached sessions a week for players who want to keep going.</p><a href="#academy" class="btn">The academy</a></article>
+        </div>
+        <div class="hbar"><i id="hbar"></i></div>
+      </div>
+    </div>
+
+    <div class="blocks fade">
+      <div><b>104</b><h4>Primary school · mornings</h4><p>Split into coached groups across four hoops, so nobody spends the session in a queue.</p></div>
+      <div><b>104</b><h4>High school · afternoons</h4><p>Kept separate from the morning group, with its own coaches.</p></div>
+      <div><b>1 : 1</b><h4>One coach per hoop</h4><p>Plus a separately named safeguarding lead and floor support.</p></div>
+    </div>
+    <p class="fine">Places are capped at what the team can safely run. Bookings open only once the venue, dates and times are confirmed.</p>
+  </div>
+</section>
+
+<!-- BASELINE -->
+<section class="sec" id="baseline">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">03</div>
+      <div>
+        <div class="lbl">The baseline</div>
+        <h2>Progress you can <i>see</i></h2>
+        <p class="lead">Every player starts with a private baseline. We reassess on the same protocol every six months and show families what changed, measured only against their child's own earlier results.</p>
+      </div>
+    </div>
+    <div class="sheet-grid">
+      <ul class="rules fade">
+        <li><span>01</span>Results go to the player's guardian. Nothing is published.</li>
+        <li><span>02</span>No leaderboards, rankings or comparisons between children.</li>
+        <li><span>03</span>Each result is logged with its unit, the test protocol, the coach, the date and notes.</li>
+        <li><span>04</span>Families get a coach's note and one skill to work on.</li>
+      </ul>
+      <table class="sheet fade">
+        <caption class="lbl">What we measure</caption>
+        <thead><tr><th>Measure</th><th>Unit</th><th>Group</th></tr></thead>
+        <tbody>
+          <tr><td>Height</td><td>cm</td><td>Body</td></tr>
+          <tr><td>Weight</td><td>kg</td><td>Body</td></tr>
+          <tr><td>Wingspan</td><td>cm</td><td>Body</td></tr>
+          <tr><td>Standing reach</td><td>cm</td><td>Body</td></tr>
+          <tr><td>Vertical jump</td><td>cm</td><td>Athletic</td></tr>
+          <tr><td>Sprint, full or marked court</td><td>s</td><td>Athletic</td></tr>
+          <tr><td>Agility</td><td>s</td><td>Athletic</td></tr>
+          <tr><td>Skill drills</td><td>by drill</td><td>Skill</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">Skill drills are set by the coaching team. The final protocol will be confirmed before launch.</p>
+  </div>
+</section>
+
+<!-- ACADEMY (paper) -->
+<section class="sec paper" id="academy">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">04</div>
+      <div>
+        <div class="lbl">Monthly academy</div>
+        <h2>Every week, <i>from March</i></h2>
+        <p class="lead">After the launch, the Johannesburg academy runs every month in age-appropriate groups. You don't need to have attended the launch to join.</p>
+      </div>
+    </div>
+    <div class="ac-grid">
+      <div class="fade">
+        <div class="lbl">Johannesburg · planning price</div>
+        <div class="price"><sup>R</sup>800<small> per player / month</small></div>
+        <ul class="list">
+          <li><span>Coached sessions</span><span>Two a week (planned)</span></li>
+          <li><span>Groups</span><span>Age-appropriate, roughly 25</span></li>
+          <li><span>Feedback</span><span>Private, with a one-skill plan</span></li>
+          <li><span>Reassessment</span><span>Every six months</span></li>
+          <li><span>Parent note</span><span>When there's something useful to say</span></li>
+        </ul>
+        <p class="small" style="margin-top:16px">We'll publish final terms before membership opens.</p>
+        <a href="#enquire" class="btn btn-red" style="margin-top:26px">Join the March list</a>
+      </div>
+      <div class="fade">
+        <table class="week">
+          <thead><tr><th style="width:120px">When</th><th>Focus</th></tr></thead>
+          <tbody>
+            <tr><td>Session 1</td><td><b>Technical instruction</b><p>Purposeful reps on the week's skill, with one clear cue per drill.</p></td></tr>
+            <tr><td>Session 2</td><td><b>Game reads</b><p>Guided small-sided play and a recap of the programme. This is where decisions get trained.</p></td></tr>
+            <tr><td>Monthly</td><td><b>Coach check</b><p>We review attendance, pacing and the quality of each player's feedback.</p></td></tr>
+          </tbody>
+        </table>
+        <div class="cohort"><b>50</b><p>Founding group target. A group we can coach properly, not a crowded hall.</p></div>
+      </div>
+    </div>
+
+    <div class="path fade">
+      <div><div class="q">“Is this for my child?”</div><h4>Discovery</h4><p>A real coach demo, with the age group, location and fee set out up front.</p></div>
+      <div><div class="q">“Will it deliver?”</div><h4>February launch</h4><p>Baseline, coached reps, exhibition games and feedback for parents.</p></div>
+      <div><div class="q">“Can we keep it up?”</div><h4>Monthly academy</h4><p>Two sessions a week, a predictable timetable and progress you can follow.</p></div>
+      <div><div class="q">“What's next?”</div><h4>Pathway</h4><p>Coach notes, regular assessment, and trials for players who are eligible and ready.</p></div>
+    </div>
+
+    <div class="two fade">
+      <div><h3>Academy <small>Open</small></h3><p>Coaching membership covering foundational and advanced skills, with private feedback. Open to any player willing to meet the standard.</p></div>
+      <div><h3>Club <small>By selection</small></h3><p>Age-group squads are picked only after assessment or trials and confirmed league eligibility. Squad costs are quoted separately, and joining the academy doesn't mean a squad place.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- APP -->
+<section class="sec" id="app">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">05</div>
+      <div>
+        <div class="lbl">The TBL app</div>
+        <h2>For parents <i>and coaches</i></h2>
+        <p class="lead">We're building an app where families register, sign forms, book a baseline and follow their child's progress privately. It will roll out in phases, and the February launch doesn't depend on it.</p>
+      </div>
+    </div>
+    <div class="app-grid">
+      <ul class="feat" role="tablist" aria-label="App features">
+        <li><button role="tab" aria-selected="true" data-s="0"><span class="ph">Phase 1</span><div><b>Register and sign</b><span>The guardian registers each child. Every photo and video permission starts switched off.</span></div></button></li>
+        <li><button role="tab" aria-selected="false" data-s="1"><span class="ph">Phase 1</span><div><b>Baseline and progress</b><span>Baseline against retest, comparing each child only with their own results.</span></div></button></li>
+        <li><button role="tab" aria-selected="false" data-s="2"><span class="ph">Planned</span><div><b>Skills passport</b><span>Skill badges signed off by a coach. No points tables, no rankings.</span></div></button></li>
+        <li><button role="tab" aria-selected="false" data-s="3"><span class="ph">Planned</span><div><b>Session check-in</b><span>A rotating code that carries no name or details, plus a quiet note when your child arrives.</span></div></button></li>
+        <li><button role="tab" aria-selected="false" data-s="4"><span class="ph">Phase 2</span><div><b>Private inbox</b><span>Lock-screen alerts never show results, medical details or locations.</span></div></button></li>
+      </ul>
+      <div class="phone" aria-hidden="true">
+        <div class="notch"></div>
+        <div class="screen">
+          <div class="scr on" data-s="0">
+            <div class="scr-top"><small style="text-align:right;margin:0 0 6px">Step 6 of 7</small><h4>Photos and video</h4><div class="prog"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></div></div>
+            <div class="scr-body">
+              <p style="color:#52525b;font-size:12px">Choose each one separately. You can change them at any time.</p>
+              <div class="cw">
+                <div class="row"><div><div class="t">Photos at sessions</div><div class="s">Staff may photograph during training</div></div><span class="tog"></span></div>
+                <div class="row"><div><div class="t">Private gallery viewing</div><div class="s">View photos in the app</div></div><span class="tog"></span></div>
+                <div class="row"><div><div class="t">Family download</div><div class="s">Save permitted photos</div></div><span class="tog"></span></div>
+                <div class="row"><div><div class="t">Public and marketing use</div><div class="s">Website or social media</div></div><span class="tog"></span></div>
+              </div>
+              <div class="lock">Saying no won't affect registration.</div>
+              <div class="btn-app">Save and continue</div>
+            </div>
+          </div>
+          <div class="scr" data-s="1">
+            <div class="scr-top"><h4>Sam's progress</h4><small>Baseline → six-month retest</small></div>
+            <div class="scr-body">
+              <div class="cw">
+                <div class="row"><div><div class="t">Standing vertical</div><div class="s">41 → 45 cm</div></div><span class="up">+4 cm</span></div>
+                <div class="row"><div><div class="t">Lane agility</div><div class="s">13.10 → 12.64 s</div></div><span class="up">0.46 s faster</span></div>
+                <div class="row"><div><div class="t">¾-court sprint</div><div class="s">4.05 → 3.96 s</div></div><span class="up">0.09 s faster</span></div>
+              </div>
+              <div class="ck"><div class="k">Coach's note</div><p style="font-size:12px;margin-top:6px;line-height:1.45">Big jump in agility. Keep building left-hand finishing. Off-dribble shooting is next.</p></div>
+              <p style="font-size:10.5px;color:#71717a;text-align:center">Compared only with Sam's own earlier results.</p>
+            </div>
+          </div>
+          <div class="scr" data-s="2">
+            <div class="scr-top"><h4>Sam's passport</h4><small>U13 Development · 6 of 18 badges</small><div class="prog"><i class="f" style="flex:6"></i><i style="flex:12"></i></div></div>
+            <div class="scr-body">
+              <div class="badges">
+                <div><div class="badge">★</div><p>Left-hand layup</p></div><div><div class="badge">★</div><p>Free-throw routine</p></div><div><div class="badge">★</div><p>Triple-threat stance</p></div>
+                <div><div class="badge">★</div><p>Chest pass</p></div><div><div class="badge">★</div><p>Defensive slide</p></div><div><div class="badge">★</div><p>Mikan drill</p></div>
+              </div>
+              <div class="cw">
+                <div class="t" style="font-weight:600">Crossover at speed <span class="s" style="float:right">2 of 3</span></div><div class="bars"><i class="f"></i><i class="f"></i><i></i></div>
+                <div class="t" style="font-weight:600;margin-top:10px">Off-dribble pull-up <span class="s" style="float:right">1 of 3</span></div><div class="bars"><i class="f"></i><i></i><i></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="scr" data-s="3">
+            <div class="scr-top"><h4>Check in</h4><small>Saturday · 10:00 · U13 Development</small></div>
+            <div class="scr-body">
+              <div class="cw" style="text-align:center"><div class="qr" id="qr"></div><b>Show this to your coach</b><div class="s" style="margin-top:4px">New code in <span id="qrt">48</span> s</div></div>
+              <div class="lock">The code holds no name or details and only works for today's session.</div>
+              <div class="cw"><div class="row"><div><div class="t">✓ Sam has arrived</div><div class="s">Checked in by the coach</div></div></div></div>
+            </div>
+          </div>
+          <div class="scr" data-s="4" style="background:#111">
+            <div style="padding:72px 18px 0;color:#fff;text-align:center"><div style="font-size:13px;color:#a1a1aa">Saturday</div><div style="font-size:64px;font-weight:800;line-height:1.1">08:15</div></div>
+            <div style="padding:18px 14px;display:grid;gap:10px">
+              <div style="background:rgba(255,255,255,.12);border-radius:16px;padding:12px;color:#fff;display:flex;gap:10px"><img src="img/tbl-icon.svg" alt="" style="width:34px;height:34px;background:#000;border-radius:8px;padding:3px"><div><b style="font-size:12.5px">New update from TBL</b><div style="font-size:11.5px;color:#d4d4d8">Open the app to read it.</div></div></div>
+              <div style="background:rgba(255,255,255,.12);border-radius:16px;padding:12px;color:#fff;display:flex;gap:10px"><img src="img/tbl-icon.svg" alt="" style="width:34px;height:34px;background:#000;border-radius:8px;padding:3px"><div><b style="font-size:12.5px">You have a form to review</b><div style="font-size:11.5px;color:#d4d4d8">Open the app to see it.</div></div></div>
+            </div>
+            <div style="margin:auto 14px 26px;border:1px dashed rgba(250,204,21,.5);border-radius:12px;padding:12px;color:#e4e4e7;font-size:11.5px"><b style="color:#facc15;font-size:10px;letter-spacing:.1em">NEVER IN A PREVIEW</b><br>Results, test scores, coach notes, medical or emergency details, or a child's location.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="fine">Sample screens with illustrative data. Features and timing are still to be confirmed.</p>
+  </div>
+</section>
+
+<!-- SAFEGUARDING -->
+<section class="sec" id="safeguarding" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">06</div>
+      <div>
+        <div class="lbl">Safeguarding</div>
+        <h2>Safety comes <i>first</i></h2>
+        <p class="lead">Every session has a named safeguarding lead and deputy. Parents and guardians stay in control of registration, consent and their child's information.</p>
+      </div>
+    </div>
+    <div class="safe fade">
+      <div><span>01</span><div><h3>Named safeguarding lead</h3><p>A lead and deputy at every session. Staff are screened before they work with children.</p></div></div>
+      <div><span>02</span><div><h3>Authorised pickup</h3><p>Check-in and check-out with verified collection, a lost-child procedure and clear escalation.</p></div></div>
+      <div><span>03</span><div><h3>Guardian-led registration</h3><p>Guardians register each child, give consent and receive the programme and terms before the first session.</p></div></div>
+      <div><span>04</span><div><h3>Filming is optional</h3><p>Filming is never a condition of taking part. Filmed games need separate consent, and there's always a camera-free court.</p></div></div>
+      <div><span>05</span><div><h3>Private data stays private</h3><p>Children's details are never shared with sponsors. Coaches see only the players assigned to them.</p></div></div>
+      <div><span>06</span><div><h3>Clear communication</h3><p>Arrival, kit and schedule details are sent in advance, and parents always have one accountable contact.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- KIT -->
+<section class="sec" id="gear" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">07</div>
+      <div>
+        <div class="lbl">Kit and equipment</div>
+        <h2>Black, white <i>and red</i></h2>
+        <p class="lead">Black leads, white keeps things legible and red is the accent. Matching court gear shows the standard before the first drill.</p>
+      </div>
+    </div>
+    <div class="gear fade">
+      <figure><img src="img/gear-equipment.jpg" alt="Concept board of TBL court equipment: balls, ball carrier, cones, markers and training tools" loading="lazy"><figcaption><span>Court equipment</span><span>Concept render</span></figcaption></figure>
+      <figure><img src="img/gear-apparel.jpg" alt="Concept board of TBL apparel: coach caps, polo and tee, warm-up set, reversible vest and match kits" loading="lazy"><figcaption><span>Apparel</span><span>Concept render</span></figcaption></figure>
+      <figure><img src="img/gear-event.jpg" alt="Concept board of TBL event items: check-in banner, courtside signage, progress card and registration stand" loading="lazy"><figcaption><span>Event and check-in</span><span>Concept render</span></figcaption></figure>
+    </div>
+    <div class="kit fade">
+      <div><h3>In the launch kit</h3><ul><li>TBL T-shirt</li><li>TBL shorts</li></ul></div>
+      <div><h3>Being explored for the club</h3><ul><li>Match kits and reversible vests</li><li>Warm-up sets</li><li>Welcome packs and merchandise</li></ul><p>Concept options only. They're not part of the launch fee and aren't on sale.</p></div>
+    </div>
+  </div>
+</section>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Enlarged image"><img alt=""></div>
+
+<!-- CITIES -->
+<section class="sec" id="cities" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">08</div>
+      <div>
+        <div class="lbl">Cities</div>
+        <h2>Johannesburg <i>first</i></h2>
+        <p class="lead">We'll take the programme to a new city only once it works at home, and only with a local coaching team, a confirmed venue and real demand.</p>
+      </div>
+    </div>
+    <table class="table fade">
+      <thead><tr><th>City</th><th>Status</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Johannesburg</td><td><span class="dot live"></span>Launching February 2027</td><td>The four-day launch, then monthly training from March.</td></tr>
+        <tr><td>Durban</td><td><span class="dot"></span>Planning, mid-2027</td><td>A planning window, not a booking. It depends on results in Johannesburg and a local team.</td></tr>
+        <tr><td>Cape Town</td><td><span class="dot"></span>Planning, late 2027</td><td>A planning window, not a booking. Venue, staff and local demand need to be confirmed first.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="sec" id="partners" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">09</div>
+      <div>
+        <div class="lbl">Partners</div>
+        <h2>Support <i>one clear part</i></h2>
+        <p class="lead">We offer partners defined parts of the programme, deliver them, and report back with actual numbers afterwards.</p>
+      </div>
+    </div>
+    <div class="offers fade">
+      <div><h3>A court day</h3><p>Support a full day of coaching, with agreed acknowledgement where parents will see it.</p></div>
+      <div><h3>Equipment</h3><p>Balls, stations and coaching tools, either supplied in kind or funded.</p></div>
+      <div><h3>Funded places</h3><p>Bursary places that open the programme to more players. TBL handles admissions anonymously.</p></div>
+      <div><h3>Hydration</h3><p>A hydration station or a tasting for adults and coaches. No caffeinated products for children.</p></div>
+      <div><h3>A report afterwards</h3><p>A one-page summary of actual attendance and completed placements, with photos only where consent allows.</p></div>
+      <div><h3>Renewal</h3><p>Partners who see results can move on to holiday programmes, further events and, later, new cities.</p></div>
+    </div>
+    <p class="terms fade"><b>Our terms</b>Player kit carries TBL branding only · No court wrap · No access to player or parent data · Signed partners only</p>
+    <a href="#enquire" class="btn" style="margin-top:30px">Talk to us about partnering</a>
+  </div>
+</section>
+
+<!-- FAQ (paper) -->
+<section class="sec paper" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">10</div>
+      <div><div class="lbl">Questions</div><h2>Parents <i>ask</i></h2></div>
+    </div>
+    <div class="faq">
+      <details><summary>Who is The Basketball Lab for?</summary><p>Primary and high school players in Johannesburg, especially families at schools that already play basketball. Any player willing to meet the standard is welcome.</p></details>
+      <details><summary>What's included in the R2,000 launch fee?</summary><p>Four sessions in your age group's block, a private baseline, coach feedback, the family exhibition, and a TBL T-shirt and shorts. Full terms will be published before registration opens.</p></details>
+      <details><summary>Do we have to attend the launch to join the monthly academy?</summary><p>No. The March academy is a separate membership.</p></details>
+      <details><summary>Will my child make a team?</summary><p>The academy is open coaching. Club squads are selected separately after assessment or trials and confirmation of league eligibility. We never sell a squad place, a scholarship or a career outcome.</p></details>
+      <details><summary>Will my child be filmed?</summary><p>Only with your separate consent. Filming is never a condition of taking part, and there's always a camera-free court.</p></details>
+      <details><summary>Are the dates and venue confirmed?</summary><p>Not yet. 19–22 February 2027 at Kibler Park Recreation Centre is the plan. We'll confirm everything before taking bookings.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ENQUIRE -->
+<section class="sec" id="enquire">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">11</div>
+      <div><div class="lbl">Register interest</div></div>
+    </div>
+    <div class="enq">
+      <div>
+        <h2>Be first <i>on court</i></h2>
+        <p class="lead" style="margin-top:22px">Leave your details and we'll contact you as soon as dates, times and booking are confirmed. We only use your details to contact you about TBL.</p>
+      </div>
+      <form id="form" novalidate>
+        <div class="row2">
+          <div class="field"><label for="f-name">Parent or guardian name</label><input id="f-name" autocomplete="name" required></div>
+          <div class="field"><label for="f-phone">Mobile (WhatsApp)</label><input id="f-phone" type="tel" autocomplete="tel" placeholder="+27" required></div>
+        </div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" autocomplete="email"></div>
+        <div class="row2">
+          <div class="field"><label for="f-band">Player's school phase</label><select id="f-band" required><option value="">Select</option><option>Primary school</option><option>High school</option></select></div>
+          <div class="field"><label for="f-int">Interested in</label><select id="f-int"><option>February launch</option><option>Monthly academy</option><option>Both</option><option>Partnering with TBL</option></select></div>
+        </div>
+        <button class="btn btn-red" type="submit" style="justify-self:start;margin-top:8px">Register interest <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <div class="msg" id="msg" role="status"></div>
+        <p class="small">Please don't send your child's ID, health or payment details here. We'll only ask for those through secure registration once bookings open.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="giant" aria-hidden="true">THE LAB</div>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><img src="img/tbl-logo.svg" alt="The Basketball Lab"><p>Basketball, performance and development.<br>Johannesburg, South Africa.</p></div>
+      <div><h5>Programme</h5><ul><li><a href="#launch">February launch</a></li><li><a href="#baseline">Baseline</a></li><li><a href="#academy">Monthly academy</a></li><li><a href="#app">The TBL app</a></li></ul></div>
+      <div><h5>About</h5><ul><li><a href="#about">How we coach</a></li><li><a href="#safeguarding">Safeguarding</a></li><li><a href="#gear">Kit</a></li><li><a href="#partners">Partners</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© <span id="yr"></span> The Basketball Lab</span><span>Dates, venue and prices are subject to confirmation. Amounts in South African rand.</span></div>
+  </div>
+</footer>
+
+<script type="importmap">{"imports":{"three":"./js/three.module.min.js"}}</script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* header, menu, active link */
+  const hdr = document.getElementById('hdr'), menu = document.getElementById('menu'), burger = document.querySelector('.burger');
+  const journey = document.querySelector('.journey');
+  const setHdr = () => hdr.classList.toggle('solid', scrollY > journey.offsetHeight - innerHeight - 10 || menu.classList.contains('open'));
+  burger.addEventListener('click', () => { const o = menu.classList.toggle('open'); burger.setAttribute('aria-expanded', o); setHdr(); });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.classList.remove('open'); burger.setAttribute('aria-expanded', false); setHdr(); }));
+  const links = [...menu.querySelectorAll('a')];
+  const navIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('main section[id]').forEach(s => navIO.observe(s));
+
+  /* fades */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.fade').forEach(el => io.observe(el));
+
+  /* countdown */
+  const target = new Date('2027-02-19T09:00:00+02:00').getTime(), pad = n => String(n).padStart(2, '0');
+  const tick = () => { let s = Math.max(0, Math.floor((target - Date.now()) / 1000)); const d = Math.floor(s / 86400); s %= 86400;
+    document.getElementById('cd-d').textContent = d; document.getElementById('cd-h').textContent = pad(Math.floor(s / 3600)); document.getElementById('cd-m').textContent = pad(Math.floor(s % 3600 / 60)); };
+  tick(); setInterval(tick, 20000);
+
+  /* journey progress, shared with the 3D court */
+  let js = 0;
+  const jprog = () => { const r = journey.getBoundingClientRect(); return Math.max(0, Math.min(1, -r.top / (r.height - innerHeight))); };
+  window.tblProgress = () => js;
+  const word = document.getElementById('wordmark'), chs = [...document.querySelectorAll('.ch')], steps = [...document.querySelectorAll('.steps span')], bar = document.getElementById('bar');
+  const win = (t, a, b, f = .045) => Math.max(0, Math.min(1, (t - a) / f, (b - t) / f));
+  function overlays(t) {
+    const w = Math.max(0, 1 - t / .12);
+    word.style.opacity = w; word.style.transform = `translateY(calc(-50% - ${(1 - w) * 60}px))`;
+    chs.forEach((c, i) => { const v = i === 0 ? Math.max(0, Math.min(1, (.12 - t) / .05)) : win(t, +c.dataset.a, +c.dataset.b);
+      c.style.opacity = v; c.style.transform = `translateY(${(1 - v) * 20}px)`; c.classList.toggle('live', v > .6); });
+    const k = t < .19 ? -1 : Math.min(3, Math.floor((t - .19) / .21)); steps.forEach((s, i) => s.classList.toggle('on', i === k));
+    bar.style.width = (t * 100) + '%';
+  }
+  (function loop() { const jt = jprog(); js += (jt - js) * (reduce ? 1 : .1); if (Math.abs(jt - js) < 1e-4) js = jt; overlays(js); requestAnimationFrame(loop); })();
+
+  /* statement: words come up as you read */
+  document.querySelectorAll('.scrub').forEach(el => { el.innerHTML = el.textContent.split(/(\s+)/).map(w => /^\s+$/.test(w) ? w : `<span class="w">${w}</span>`).join(''); });
+  const words = [...document.querySelectorAll('.scrub .w')];
+  const scrub = () => words.forEach(w => { const v = Math.max(0, Math.min(1, (innerHeight * .8 - w.getBoundingClientRect().top) / (innerHeight * .25))); w.style.opacity = .18 + v * .82; });
+
+  /* day track */
+  const hwrap = document.getElementById('hwrap'), htrack = document.getElementById('htrack'), hbar = document.getElementById('hbar');
+  let hDist = 0;
+  const hsize = () => { if (innerWidth <= 860) { hwrap.style.height = ''; htrack.style.transform = ''; return; }
+    hDist = Math.max(0, htrack.scrollWidth - htrack.parentElement.clientWidth); hwrap.style.height = (innerHeight + hDist) + 'px'; };
+  const hmove = () => { if (innerWidth <= 860) return; const r = hwrap.getBoundingClientRect(); const t = Math.max(0, Math.min(1, -r.top / ((r.height - innerHeight) || 1)));
+    htrack.style.transform = `translateX(${-t * hDist}px)`; hbar.style.width = (t * 100) + '%'; };
+  hsize(); addEventListener('resize', hsize); addEventListener('load', hsize);
+
+  const onScroll = () => { setHdr(); scrub(); hmove(); };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* app tabs */
+  const tabs = [...document.querySelectorAll('.feat button')], scrs = document.querySelectorAll('.scr');
+  let si = 0, auto;
+  const setS = i => { si = i; tabs.forEach((b, k) => b.setAttribute('aria-selected', k === i)); scrs.forEach((s, k) => s.classList.toggle('on', k === i)); };
+  tabs.forEach((b, i) => b.addEventListener('click', () => { clearInterval(auto); setS(i); }));
+  if (!reduce) new IntersectionObserver(es => es.forEach(e => { clearInterval(auto); if (e.isIntersecting) auto = setInterval(() => setS((si + 1) % tabs.length), 4500); }), { threshold: .4 }).observe(document.getElementById('app'));
+
+  /* decorative check-in code (holds no data) */
+  const qr = document.getElementById('qr');
+  const inF = (r, c) => (r < 5 && c < 5) || (r < 5 && c > 9) || (r > 9 && c < 5);
+  const fOn = (r, c) => { const y = r > 9 ? r - 10 : r, x = c > 9 ? c - 10 : c; return y === 0 || y === 4 || x === 0 || x === 4 || (y === 2 && x === 2); };
+  const sep = (r, c) => (r === 5 && (c < 6 || c > 8)) || (c === 5 && (r < 6 || r > 8)) || (r === 9 && c < 6) || (c === 9 && r < 6);
+  const draw = () => { qr.innerHTML = ''; for (let r = 0; r < 15; r++) for (let c = 0; c < 15; c++) { const i = document.createElement('i'); const on = inF(r, c) ? fOn(r, c) : sep(r, c) ? false : Math.random() < .48; if (!on) i.className = 'o'; qr.appendChild(i); } };
+  draw(); let qt = 48; setInterval(() => { qt = qt <= 1 ? (draw(), 48) : qt - 1; document.getElementById('qrt').textContent = qt; }, 1000);
+
+  /* lightbox */
+  const lb = document.getElementById('lightbox');
+  document.querySelectorAll('.gear img').forEach(img => img.addEventListener('click', () => { lb.querySelector('img').src = img.src; lb.querySelector('img').alt = img.alt; lb.classList.add('open'); }));
+  lb.addEventListener('click', () => lb.classList.remove('open'));
+  addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+  /* form: not connected yet */
+  document.getElementById('form').addEventListener('submit', e => { e.preventDefault(); const f = e.target, m = document.getElementById('msg');
+    const ok = f.querySelector('#f-name').value.trim() && f.querySelector('#f-phone').value.trim() && f.querySelector('#f-band').value;
+    m.classList.add('show');
+    m.textContent = ok ? "Thanks. Online registration isn't connected yet, so nothing has been sent. Once bookings open, this form will go to the TBL team." : "Please add your name, mobile number and your child's school phase."; });
+})();
+</script>
+<script type="module">
+  import { initCourt } from './js/court.js';
+  const canvas = document.getElementById('court'), poster = document.getElementById('poster'), loading = document.getElementById('loading');
+  const fallback = () => { window.__courtFailed = true; poster.classList.add('show'); loading.style.opacity = 0; };
+  canvas.addEventListener('court-ready', () => { window.__courtReady = true; loading.style.opacity = 0; });
+  initCourt(canvas, () => window.tblProgress ? window.tblProgress() : 0).then(r => { if (!r) fallback(); }).catch(err => { console.warn('Court failed to load', err); fallback(); });
+</script>
+<script>
+  // If the 3D scene can't load at all (old browser, file:// restrictions), show the still image instead.
+  setTimeout(() => { if (!window.__courtReady) { document.getElementById('poster').classList.add('show'); document.getElementById('loading').style.opacity = 0; } }, 9000);
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
