@@ -940,12 +940,13 @@ footer{border-top:1px solid rgba(255,255,255,.12);padding:50px 0 36px}
   const journey = document.querySelector('.journey'), hwrap = document.getElementById('hwrap');
   let on = false, pos = 0, last = 0, raf = 0, touched = false;
   const max = () => document.documentElement.scrollHeight - innerHeight;
-  // speed in screen-heights per second: slow through the arena, a little quicker past the sections
-  const speed = y => {
-    if (y < journey.offsetTop + journey.offsetHeight - innerHeight) return 0.2;
-    if (innerWidth > 860 && y >= hwrap.offsetTop - 10 && y < hwrap.offsetTop + hwrap.offsetHeight - innerHeight) return 0.3;
-    return 0.42;
-  };
+  // speed in screen-heights per second: slowest through the arena, a little quicker past the sections
+  const PACE = 1;   // raise to speed everything up, lower to slow it down
+  const speed = y => PACE * (
+    y < journey.offsetTop + journey.offsetHeight - innerHeight ? 0.1 :
+    innerWidth > 860 && y >= hwrap.offsetTop - 10 && y < hwrap.offsetTop + hwrap.offsetHeight - innerHeight ? 0.15 :
+    0.2);
+  let began = 0;   // eases in over the first two seconds after (re)starting
   const show = (playing, text) => {
     on = playing; btn.classList.toggle('paused', !playing); btn.setAttribute('aria-pressed', playing);
     label.textContent = text; btn.setAttribute('aria-label', playing ? 'Pause automatic scrolling' : 'Play the page automatically');
@@ -954,14 +955,15 @@ footer{border-top:1px solid rgba(255,255,255,.12);padding:50px 0 36px}
     if (!on) return;
     const dt = Math.min(0.25, (t - last) / 1000); last = t;   // keep pace on slow devices
     if (Math.abs(scrollY - pos) > 4) { stop(); return; }          // something else moved the page
-    pos = Math.min(max(), pos + speed(pos) * innerHeight * dt);
+    const ease = Math.min(1, (t - began) / 2000);
+    pos = Math.min(max(), pos + speed(pos) * innerHeight * dt * ease * (2 - ease));
     scrollTo({ top: pos, behavior: 'instant' });   // pos stays fractional so slow speeds don't round away
     if (pos >= max() - 1) { show(false, 'Replay'); return; }
     raf = requestAnimationFrame(step);
   };
   const start = () => {
     if (scrollY >= max() - 1) scrollTo({ top: 0, behavior: 'instant' });
-    pos = scrollY; last = performance.now(); show(true, 'Pause');
+    pos = scrollY; last = began = performance.now(); show(true, 'Pause');
     cancelAnimationFrame(raf); raf = requestAnimationFrame(step);
   };
   const stop = () => { cancelAnimationFrame(raf); show(false, scrollY >= max() - 1 ? 'Replay' : 'Play'); };
