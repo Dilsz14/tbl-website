@@ -1,0 +1,36 @@
+# Deploys the site to Vercel on every push to main (and on demand from the Actions tab).
+# Needs one repository secret: VERCEL_TOKEN (a token from vercel.com/account/tokens,
+# scoped to the "dilshaadw14-4302's projects" team). The first run creates the
+# Vercel project "tbl-website"; later runs update it.
+name: Deploy to Vercel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: vercel-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy to production
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TELEMETRY_DISABLED: "1"
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "::warning::No VERCEL_TOKEN secret yet. Add it under Settings > Secrets and variables > Actions, then re-run this workflow."
+            exit 0
+          fi
+          npm install --global vercel@latest
+          vercel link --yes --project tbl-website --scope dilshaadw14-4302s-projects --token "$VERCEL_TOKEN"
+          url=$(vercel deploy --prod --yes --scope dilshaadw14-4302s-projects --token "$VERCEL_TOKEN")
+          echo "Deployed: $url"
+          echo "### Live on Vercel" >> "$GITHUB_STEP_SUMMARY"
+          echo "$url" >> "$GITHUB_STEP_SUMMARY"
