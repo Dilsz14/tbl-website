@@ -941,11 +941,11 @@ footer{border-top:1px solid rgba(255,255,255,.12);padding:50px 0 36px}
   let on = false, pos = 0, last = 0, raf = 0, touched = false;
   const max = () => document.documentElement.scrollHeight - innerHeight;
   // speed in screen-heights per second: slowest through the arena, a little quicker past the sections
-  const PACE = 1;   // raise to speed everything up, lower to slow it down
-  const speed = y => PACE * (
-    y < journey.offsetTop + journey.offsetHeight - innerHeight ? 0.1 :
-    innerWidth > 860 && y >= hwrap.offsetTop - 10 && y < hwrap.offsetTop + hwrap.offsetHeight - innerHeight ? 0.15 :
-    0.2);
+  const AFTER = 0.75;   // sections after the court run at 75% of their original pace
+  const speed = y =>
+    y < journey.offsetTop + journey.offsetHeight - innerHeight ? 0.2 :
+    innerWidth > 860 && y >= hwrap.offsetTop - 10 && y < hwrap.offsetTop + hwrap.offsetHeight - innerHeight ? 0.3 * AFTER :
+    0.42 * AFTER;
   let began = 0;   // eases in over the first two seconds after (re)starting
   const show = (playing, text) => {
     on = playing; btn.classList.toggle('paused', !playing); btn.setAttribute('aria-pressed', playing);
