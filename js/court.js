@@ -211,9 +211,10 @@ export async function initCourt(canvas, getProgress) {
   addEventListener('resize', resize); resize();
   new IntersectionObserver(es => es.forEach(e => visible = e.isIntersecting)).observe(canvas);
 
+  let held = false;   // set by shot(): keeps a fixed camera for rendering stills
   function frame() {
     const t = getProgress();
-    if (visible && (dirty || Math.abs(t - last) > 1e-5)) {
+    if (!held && visible && (dirty || Math.abs(t - last) > 1e-5)) {
       const u = segEase(Math.max(0, Math.min(1, t)));
       curveP.getPointAt(u, camera.position); curveL.getPointAt(u, tmpL); camera.lookAt(tmpL);
       renderer.render(scene, camera); last = t; dirty = false; shown++;
@@ -222,7 +223,14 @@ export async function initCourt(canvas, getProgress) {
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
-  return { renderer };
+  // Fixed camera for a still frame (used to make the site's background images).
+  function shot(p, l, fov) {
+    held = true;
+    if (fov) camera.fov = fov;
+    camera.position.set(...p); camera.lookAt(new THREE.Vector3(...l)); camera.updateProjectionMatrix();
+    renderer.render(scene, camera);
+  }
+  return { renderer, shot };
 }
 
 /* ================= procedural textures ================= */

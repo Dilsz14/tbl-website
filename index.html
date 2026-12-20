@@ -95,12 +95,25 @@ section{position:relative}
 .count b{display:block;font-size:34px;font-weight:700;line-height:1}
 .count span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a9a7a2}
 .ch .actions{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
-.meta-l,.meta-r{position:absolute;bottom:20px;font-size:11px;letter-spacing:.06em;color:rgba(255,255,255,.5)}
-.meta-l{left:32px}.meta-r{right:32px;text-align:right}
+.meta-l{position:absolute;bottom:20px;font-size:11px;letter-spacing:.06em;color:rgba(255,255,255,.5)}
+.meta-l{left:32px}
+.auto{position:fixed;right:24px;bottom:18px;z-index:60;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;font:600 13px var(--sans);color:#fff;background:rgba(11,11,11,.88);border:1px solid #3a3936;cursor:pointer;transition:border-color .2s}
+.auto:hover{border-color:#fff}
+.auto i{display:block;width:10px;height:12px;border-left:3px solid #fff;border-right:3px solid #fff}
+.auto.paused i{width:0;height:0;border:0;border-left:10px solid var(--red);border-top:6px solid transparent;border-bottom:6px solid transparent}
 .steps{position:absolute;right:32px;top:50%;transform:translateY(-50%);display:grid;gap:10px;font-size:11px;color:rgba(255,255,255,.4);text-align:right;font-variant-numeric:tabular-nums}
 .steps span.on{color:#fff}
 .steps span.on::after{content:"";display:inline-block;width:18px;height:1px;background:var(--red);vertical-align:middle;margin-left:8px}
 .progress{position:absolute;left:0;bottom:0;height:2px;background:var(--red);width:0}
+
+/* section background images: each still stays put while its section scrolls past */
+.has-bg{position:relative;isolation:isolate;--muted:#a8a6a1;--muted-2:#8a8883}
+.bgw{position:absolute;inset:0;z-index:-1;overflow:hidden;overflow:clip;pointer-events:none}
+.bg{position:sticky;top:0;height:100vh;height:100lvh;background:linear-gradient(90deg,rgba(11,11,11,.9) 0%,rgba(11,11,11,.74) 55%,rgba(11,11,11,.5) 100%),var(--img) center/cover no-repeat}
+.bgw::before,.bgw::after{content:"";position:absolute;left:0;right:0;height:160px;z-index:1}
+.bgw::before{top:0;background:linear-gradient(#0b0b0b,rgba(11,11,11,0))}
+.bgw::after{bottom:0;background:linear-gradient(rgba(11,11,11,0),#0b0b0b)}
+.end .bg{background:linear-gradient(rgba(11,11,11,.72),rgba(11,11,11,.9)),var(--img) center/cover no-repeat}
 
 /* ===== statement + standards ===== */
 .statement{font-stretch:112%;font-weight:700;font-size:clamp(26px,3.3vw,46px);line-height:1.14;letter-spacing:-.015em;max-width:24ch}
@@ -284,8 +297,8 @@ form{display:grid;gap:18px}
 .msg.show{display:block}
 
 /* ===== footer ===== */
-.giant{font-stretch:125%;font-weight:900;font-size:clamp(60px,16vw,290px);line-height:.8;letter-spacing:-.05em;text-align:center;white-space:nowrap;color:#1b1a19;padding-top:60px;overflow:hidden;user-select:none}
-footer{border-top:1px solid var(--line);padding:50px 0 36px}
+.giant{font-stretch:125%;font-weight:900;font-size:clamp(60px,16vw,290px);line-height:.8;letter-spacing:-.05em;text-align:center;white-space:nowrap;color:rgba(236,235,232,.14);padding-top:60px;overflow:hidden;user-select:none}
+footer{border-top:1px solid rgba(255,255,255,.12);padding:50px 0 36px}
 .foot{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px}
 .foot img{height:64px;width:auto;margin-bottom:16px}
 .foot p,.foot a{color:var(--muted);font-size:14px;text-decoration:none}
@@ -325,7 +338,11 @@ footer{border-top:1px solid var(--line);padding:50px 0 36px}
   .htrack{overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important}
   .hcard{scroll-snap-align:start;min-height:440px}
   .hcard .big{font-size:84px}
-  .hbar,.steps,.meta-r{display:none}
+  .hbar,.steps{display:none}
+  .auto{right:16px;bottom:14px}
+  .bg{background:linear-gradient(rgba(11,11,11,.8),rgba(11,11,11,.8)),var(--img) center/cover no-repeat}
+  .bgw::before,.bgw::after{height:90px}
+  footer{padding-bottom:80px}
   .meta-l{left:20px}
   .ch{left:20px;max-width:calc(100vw - 40px);bottom:10vh}
   .intro{left:0;max-width:none}
@@ -378,7 +395,7 @@ footer{border-top:1px solid var(--line);padding:50px 0 36px}
     <div class="ch intro">
       <div class="lbl">Basketball academy · Johannesburg · from February 2027</div>
       <h1 class="ch-h">Step inside <i>the Lab.</i></h1>
-      <div class="cue">Scroll</div>
+      <div class="cue">Sit back, or scroll to take over</div>
     </div>
     <div class="ch" data-a=".19" data-b=".37">
       <div class="lbl">01 · The floor</div>
@@ -410,14 +427,14 @@ footer{border-top:1px solid var(--line);padding:50px 0 36px}
     </div>
 
     <div class="meta-l" aria-hidden="true">Johannesburg, South Africa</div>
-    <div class="meta-r" aria-hidden="true">Academy launch · February 2027</div>
     <div class="steps" aria-hidden="true"><span>01</span><span>02</span><span>03</span><span>04</span></div>
     <div class="progress" id="bar" aria-hidden="true"></div>
   </div>
 </section>
 
 <!-- HOW WE COACH -->
-<section class="sec" id="about">
+<section class="sec has-bg" id="about">
+  <div class="bgw" aria-hidden="true"><div class="bg" style="--img:url('img/bg-aerial.jpg')"></div></div>
   <div class="wrap">
     <div class="sec-head">
       <div class="num">01</div>
@@ -440,7 +457,8 @@ footer{border-top:1px solid var(--line);padding:50px 0 36px}
 </section>
 
 <!-- LAUNCH -->
-<section class="sec" id="launch" style="padding-bottom:40px">
+<section class="sec has-bg" id="launch">
+  <div class="bgw" aria-hidden="true"><div class="bg" style="--img:url('img/bg-floor.jpg')"></div></div>
   <div class="wrap">
     <div class="sec-head">
       <div class="num">02</div>
@@ -480,7 +498,8 @@ footer{border-top:1px solid var(--line);padding:50px 0 36px}
 </section>
 
 <!-- BASELINE -->
-<section class="sec" id="baseline">
+<section class="sec has-bg" id="baseline">
+  <div class="bgw" aria-hidden="true"><div class="bg" style="--img:url('img/bg-ball.jpg')"></div></div>
   <div class="wrap">
     <div class="sec-head">
       <div class="num">03</div>
@@ -569,7 +588,8 @@ footer{border-top:1px solid var(--line);padding:50px 0 36px}
 </section>
 
 <!-- APP -->
-<section class="sec" id="app">
+<section class="sec has-bg" id="app">
+  <div class="bgw" aria-hidden="true"><div class="bg" style="--img:url('img/bg-baseline.jpg')"></div></div>
   <div class="wrap">
     <div class="sec-head">
       <div class="num">05</div>
@@ -653,7 +673,8 @@ footer{border-top:1px solid var(--line);padding:50px 0 36px}
 </section>
 
 <!-- SAFEGUARDING -->
-<section class="sec" id="safeguarding" style="padding-top:40px">
+<section class="sec has-bg" id="safeguarding">
+  <div class="bgw" aria-hidden="true"><div class="bg" style="--img:url('img/bg-centre.jpg')"></div></div>
   <div class="wrap">
     <div class="sec-head">
       <div class="num">06</div>
@@ -675,7 +696,8 @@ footer{border-top:1px solid var(--line);padding:50px 0 36px}
 </section>
 
 <!-- KIT -->
-<section class="sec" id="gear" style="padding-top:40px">
+<section class="sec has-bg" id="gear">
+  <div class="bgw" aria-hidden="true"><div class="bg" style="--img:url('img/bg-rack.jpg')"></div></div>
   <div class="wrap">
     <div class="sec-head">
       <div class="num">07</div>
@@ -699,7 +721,8 @@ footer{border-top:1px solid var(--line);padding:50px 0 36px}
 <div class="lightbox" id="lightbox" role="dialog" aria-label="Enlarged image"><img alt=""></div>
 
 <!-- CITIES -->
-<section class="sec" id="cities" style="padding-top:40px">
+<section class="sec has-bg" id="cities">
+  <div class="bgw" aria-hidden="true"><div class="bg" style="--img:url('img/bg-side.jpg')"></div></div>
   <div class="wrap">
     <div class="sec-head">
       <div class="num">08</div>
@@ -721,7 +744,8 @@ footer{border-top:1px solid var(--line);padding:50px 0 36px}
 </section>
 
 <!-- PARTNERS -->
-<section class="sec" id="partners" style="padding-top:40px">
+<section class="sec has-bg" id="partners">
+  <div class="bgw" aria-hidden="true"><div class="bg" style="--img:url('img/bg-stands.jpg')"></div></div>
   <div class="wrap">
     <div class="sec-head">
       <div class="num">09</div>
@@ -763,7 +787,8 @@ footer{border-top:1px solid var(--line);padding:50px 0 36px}
 </section>
 
 <!-- ENQUIRE -->
-<section class="sec" id="enquire">
+<section class="sec has-bg" id="enquire">
+  <div class="bgw" aria-hidden="true"><div class="bg" style="--img:url('img/bg-hoop.jpg')"></div></div>
   <div class="wrap">
     <div class="sec-head">
       <div class="num">11</div>
@@ -793,6 +818,8 @@ footer{border-top:1px solid var(--line);padding:50px 0 36px}
 </section>
 </main>
 
+<div class="has-bg end">
+<div class="bgw" aria-hidden="true"><div class="bg" style="--img:url('img/court-poster.jpg')"></div></div>
 <div class="giant" aria-hidden="true">THE LAB</div>
 <footer>
   <div class="wrap">
@@ -804,6 +831,8 @@ footer{border-top:1px solid var(--line);padding:50px 0 36px}
     <div class="legal"><span>© <span id="yr"></span> The Basketball Lab</span><span>Dates, venue and prices are subject to confirmation. Amounts in South African rand.</span></div>
   </div>
 </footer>
+</div>
+<button class="auto paused" id="auto" type="button" aria-pressed="false" aria-label="Play the page automatically"><i aria-hidden="true"></i><span>Play</span></button>
 
 <script type="importmap">{"imports":{"three":"./js/three.module.min.js"}}</script>
 <script>
@@ -902,6 +931,55 @@ footer{border-top:1px solid var(--line);padding:50px 0 36px}
 <script>
   // If the 3D scene can't load at all (old browser, file:// restrictions), show the still image instead.
   setTimeout(() => { if (!window.__courtReady) { document.getElementById('poster').classList.add('show'); document.getElementById('loading').style.opacity = 0; } }, 9000);
+</script>
+<script>
+/* Autoplay: glide down the page on its own. Stops on any scroll, swipe, key or click; the button restarts it. */
+{
+  const btn = document.getElementById('auto'), label = btn.querySelector('span');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const journey = document.querySelector('.journey'), hwrap = document.getElementById('hwrap');
+  let on = false, pos = 0, last = 0, raf = 0, touched = false;
+  const max = () => document.documentElement.scrollHeight - innerHeight;
+  // speed in screen-heights per second: slow through the arena, a little quicker past the sections
+  const speed = y => {
+    if (y < journey.offsetTop + journey.offsetHeight - innerHeight) return 0.2;
+    if (innerWidth > 860 && y >= hwrap.offsetTop - 10 && y < hwrap.offsetTop + hwrap.offsetHeight - innerHeight) return 0.3;
+    return 0.42;
+  };
+  const show = (playing, text) => {
+    on = playing; btn.classList.toggle('paused', !playing); btn.setAttribute('aria-pressed', playing);
+    label.textContent = text; btn.setAttribute('aria-label', playing ? 'Pause automatic scrolling' : 'Play the page automatically');
+  };
+  const step = t => {
+    if (!on) return;
+    const dt = Math.min(0.25, (t - last) / 1000); last = t;   // keep pace on slow devices
+    if (Math.abs(scrollY - pos) > 4) { stop(); return; }          // something else moved the page
+    pos = Math.min(max(), pos + speed(pos) * innerHeight * dt);
+    scrollTo({ top: pos, behavior: 'instant' });   // pos stays fractional so slow speeds don't round away
+    if (pos >= max() - 1) { show(false, 'Replay'); return; }
+    raf = requestAnimationFrame(step);
+  };
+  const start = () => {
+    if (scrollY >= max() - 1) scrollTo({ top: 0, behavior: 'instant' });
+    pos = scrollY; last = performance.now(); show(true, 'Pause');
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(step);
+  };
+  const stop = () => { cancelAnimationFrame(raf); show(false, scrollY >= max() - 1 ? 'Replay' : 'Play'); };
+  btn.addEventListener('click', () => { touched = true; on ? stop() : start(); });
+  for (const ev of ['wheel', 'touchstart', 'keydown', 'mousedown'])
+    addEventListener(ev, e => { if (btn.contains(e.target)) return; touched = true; if (on) stop(); }, { passive: true });
+  addEventListener('resize', () => { pos = scrollY; });
+  // start once the court has drawn (or after 6 s), unless the visitor has already taken over
+  if (!reduce) {
+    const t0 = performance.now();
+    const wait = () => {
+      if (touched) return;
+      if (window.__courtReady || window.__courtFailed || performance.now() - t0 > 6000) setTimeout(() => { if (!touched) start(); }, 1200);
+      else setTimeout(wait, 200);
+    };
+    addEventListener('load', wait);
+  }
+}
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
